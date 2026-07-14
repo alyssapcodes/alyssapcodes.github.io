@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Tutorial 1 required element: metadata of the document -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="All About Cats home page with cat facts, breeds, cat care tips, and a cat owner survey."
+    />
+    <meta
+      name="keywords"
+      content="cats, cat breeds, cat care, pets, cat owner survey"
+    />
+    <meta name="author" content="Alyssa Paretty" />
+    <title>All About Cats | Home</title>
+
+    <!-- Tutorial 1 required element: link to CSS files -->
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="layout.css" />
+  </head>
+  <body>
+    <!-- Tutorial 1 required element: sectioning element used for the page header -->
+    <header>
+      <h1>All About Cats</h1>
+      <!-- Tutorial 1 required element: character reference used with &amp; -->
+      <p class="tagline">A cozy guide for cat lovers &amp; future cat owners</p>
+
+      <!-- Tutorial 1 required element: navigation list with hypertext links -->
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="breeds.html">Cat Breeds</a></li>
+          <li><a href="care.html">Cat Care</a></li>
+          <li><a href="survey.html">Cat Survey</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Tutorial 1 required element: sectioning/grouping/text-level elements -->
+    <main>
+      <section class="hero">
+        <!-- Tutorial 3 required element: relative/absolute positioning is used with this badge -->
+        <span class="corner-badge">New!</span>
+        <div>
+          <h2>Welcome to the Cat Corner</h2>
+          <p>
+            Cats are independent, playful, and full of personality. This website
+            shares basic information about cats, popular breeds, and simple care
+            tips to help cats stay happy and healthy.
+          </p>
+          <p class="highlight">
+            <strong>Fun fact:</strong> cats can make over 100 different sounds!
+          </p>
+        </div>
+        <!-- Tutorial 1 required element: inline image -->
+        <img src="images/cat-home.jpg" alt="Happy cat sitting in a cozy home" />
+      </section>
+
+      <!-- Tutorial 3 required element: grid layout appears in this section -->
+      <section class="info-grid">
+        <article>
+          <h3>Why People Love Cats</h3>
+          <p>
+            Cats are great companions because they can be affectionate while
+            still enjoying their own space. They are also playful, curious, and
+            entertaining to watch.
+          </p>
+        </article>
+        <article>
+          <h3>Cat Personalities</h3>
+          <p>
+            Some cats are calm and cuddly, while others are energetic and
+            mischievous. A cat&rsquo;s personality can depend on breed, age,
+            environment, and socialization.
+          </p>
+        </article>
+        <article>
+          <h3>Good Cat Homes</h3>
+          <!-- Tutorial 1 required element: second inline image -->
+          <img
+            src="images/cat-window.jpg"
+            alt="Indoor cat relaxing by a sunny window"
+            class="card-img"
+          />
+          <p>
+            A good cat home has food, fresh water, toys, a clean litter box,
+            cozy resting spots, and safe places to climb or hide.
+          </p>
+        </article>
+      </section>
+
+      <!-- Tutorial 3 required element: overflow handled in CSS -->
+      <section class="scroll-box">
+        <h3>Extra Cat Notes</h3>
+        <p>
+          Cats enjoy routine, but they also need enrichment. Rotating toys,
+          adding scratching posts, and giving them safe window spots can help
+          prevent boredom. This box is intentionally limited in height so
+          overflow can be handled with a scroll bar if the text becomes too
+          long.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <!-- Tutorial 1 required element: character reference used with &copy; -->
+      <p>&copy; 2026 All About Cats</p>
+    </footer>
+  </body>
+</html>

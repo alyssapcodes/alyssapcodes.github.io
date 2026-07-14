@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Tutorial 1 required element: metadata of the document -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cat owner survey form with HTML form controls and JavaScript features."
+    />
+    <meta
+      name="keywords"
+      content="cat survey, cat form, cat care, JavaScript, HTML form"
+    />
+    <meta name="author" content="Alyssa Paretty" />
+    <title>All About Cats | Cat Survey</title>
+
+    <!-- Tutorial 1 required element: link to CSS files -->
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="layout.css" />
+  </head>
+  <body
+    onload="
+      startClock();
+      startCountdown();
+      showDelayedMessage();
+    "
+  >
+    <header>
+      <h1>All About Cats</h1>
+      <p class="tagline">Cat owner survey &amp; care planner</p>
+
+      <!-- Tutorial 1 required element: navigation list with hypertext links -->
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="breeds.html">Cat Breeds</a></li>
+          <li><a href="care.html">Cat Care</a></li>
+          <li><a href="survey.html">Cat Survey</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <h2>Cat Owner Survey</h2>
+        <p>
+          Use this form to share your cat preferences and plan basic care needs.
+        </p>
+        <!-- Tutorial 9 required element: create and call JavaScript function that keeps track of current day and time -->
+        <p id="dateTimeBox" class="time-box">
+          Current day and time will appear here.
+        </p>
+        <!-- Tutorial 9 required element: countdown function output -->
+        <p id="countdownBox" class="time-box">Countdown loading...</p>
+        <p id="delayBox" class="time-box">Helpful message loading...</p>
+      </section>
+
+      <!-- Tutorial 7 required element: create and format a form with multiple field sets -->
+      <form
+        id="catSurvey"
+        class="survey-form"
+        action="#"
+        method="get"
+        onsubmit="return submitSurvey();"
+      >
+        <fieldset>
+          <legend>Your Information</legend>
+
+          <!-- Tutorial 7 required element: text input with required field length validation and pattern validation -->
+          <label for="ownerName">Your Name</label>
+          <input
+            type="text"
+            id="ownerName"
+            name="ownerName"
+            minlength="2"
+            maxlength="30"
+            pattern="[A-Za-z ]+"
+            required
+            placeholder="Example: Alyssa"
+          />
+
+          <!-- Tutorial 7 required element: input set for mobile keyboard type using email -->
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            placeholder="name@example.com"
+          />
+
+          <!-- Tutorial 7 required element: date/time input -->
+          <label for="visitTime"
+            >Best Date and Time for Cat Care Reminder</label
+          >
+          <input
+            type="datetime-local"
+            id="visitTime"
+            name="visitTime"
+            required
+          />
+        </fieldset>
+
+        <fieldset>
+          <legend>Cat Details</legend>
+
+          <!-- Tutorial 7 required element: datalist used for input -->
+          <label for="catBreed">Favorite Cat Breed</label>
+          <input
+            list="breedChoices"
+            id="catBreed"
+            name="catBreed"
+            placeholder="Start typing a breed"
+            required
+          />
+          <datalist id="breedChoices">
+            <option value="Maine Coon"></option>
+            <option value="Siamese"></option>
+            <option value="Persian"></option>
+            <option value="Ragdoll"></option>
+            <option value="Tabby"></option>
+          </datalist>
+
+          <!-- Tutorial 7 required element: spinners using number input -->
+          <label for="catCount">How many cats do you have?</label>
+          <input
+            type="number"
+            id="catCount"
+            name="catCount"
+            min="0"
+            max="10"
+            step="1"
+            required
+            value="1"
+            oninput="updateCatMath()"
+          />
+
+          <!-- Tutorial 7 required element: range slider -->
+          <label for="playLevel">How playful do you like cats?</label>
+          <input
+            type="range"
+            id="playLevel"
+            name="playLevel"
+            min="1"
+            max="10"
+            value="5"
+            oninput="updateCatMath()"
+          />
+          <p class="small-note">
+            Playfulness score: <span id="playScore">5</span>/10
+          </p>
+
+          <!-- Tutorial 7 required element: radio buttons -->
+          <p class="form-question">Do you prefer indoor or outdoor cats?</p>
+          <label class="inline-choice"
+            ><input type="radio" name="catLifestyle" value="Indoor" required />
+            Indoor</label
+          >
+          <label class="inline-choice"
+            ><input type="radio" name="catLifestyle" value="Outdoor" />
+            Outdoor</label
+          >
+          <label class="inline-choice"
+            ><input type="radio" name="catLifestyle" value="Both" /> Both</label
+          >
+        </fieldset>
+
+        <fieldset>
+          <legend>Care Preferences</legend>
+
+          <!-- Tutorial 7 required element: check boxes -->
+          <p class="form-question">Which care topics interest you?</p>
+          <label class="inline-choice"
+            ><input type="checkbox" name="careTopic" value="feeding" />
+            Feeding</label
+          >
+          <label class="inline-choice"
+            ><input type="checkbox" name="careTopic" value="grooming" />
+            Grooming</label
+          >
+          <label class="inline-choice"
+            ><input type="checkbox" name="careTopic" value="toys" /> Toys and
+            play</label
+          >
+          <label class="inline-choice"
+            ><input type="checkbox" name="careTopic" value="litter" /> Litter
+            box care</label
+          >
+
+          <!-- Tutorial 7 required element: selection list -->
+          <label for="experience">Cat Experience Level</label>
+          <select id="experience" name="experience" required>
+            <option value="">Choose one</option>
+            <option value="beginner">Beginner</option>
+            <option value="some">Some experience</option>
+            <option value="experienced">Experienced cat owner</option>
+          </select>
+
+          <!-- Tutorial 7 required element: text area -->
+          <label for="comments">Tell us about your dream cat</label>
+          <textarea
+            id="comments"
+            name="comments"
+            rows="5"
+            minlength="10"
+            maxlength="250"
+            required
+            placeholder="Write at least 10 characters."
+          ></textarea>
+        </fieldset>
+
+        <section class="form-results">
+          <h3>JavaScript Results</h3>
+          <!-- Tutorial 9 required element: use Math method and convert between number and text -->
+          <p id="mathResult">
+            Move the slider or change the number of cats to see a result.
+          </p>
+        </section>
+
+        <div class="form-buttons">
+          <!-- Tutorial 7 required element: submit button -->
+          <button type="submit">Submit Survey</button>
+          <!-- Tutorial 7 required element: cancel/reset button -->
+          <button type="reset" onclick="resetSurveyText()">
+            Cancel / Reset
+          </button>
+          <!-- Tutorial 9 required element: send an alert using JavaScript -->
+          <button type="button" onclick="showCatAlert()">
+            Show Cat Tip Alert
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 All About Cats</p>
+    </footer>
+
+    <script>
+      // Tutorial 9 required element: create and call a JavaScript function that keeps track of the current day and time
+      function startClock() {
+        updateClock();
+        // Tutorial 9 required element: run a command at a specified interval
+        setInterval(updateClock, 1000);
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const dayNames = [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ];
+        document.getElementById("dateTimeBox").textContent =
+          "Today is " +
+          dayNames[now.getDay()] +
+          ", and the current time is " +
+          now.toLocaleTimeString() +
+          ".";
+      }
+
+      // Tutorial 9 required element: send an alert using JavaScript
+      function showCatAlert() {
+        alert(
+          "Cat tip: Clean water, play time, and a clean litter box help keep cats happy!",
+        );
+      }
+
+      // Tutorial 9 required element: use a Math method and convert between a number and text
+      function updateCatMath() {
+        const catCountNumber = Number(
+          document.getElementById("catCount").value,
+        );
+        const playNumber = Number(document.getElementById("playLevel").value);
+        const roundedCareScore = Math.round((catCountNumber * playNumber) / 2);
+        const scoreText = roundedCareScore.toString();
+
+        document.getElementById("playScore").textContent =
+          playNumber.toString();
+        document.getElementById("mathResult").textContent =
+          "Estimated weekly play score: " + scoreText + " points.";
+      }
+
+      // Tutorial 9 required element: countdown function
+      function startCountdown() {
+        let secondsLeft = 10;
+        const countdownBox = document.getElementById("countdownBox");
+        countdownBox.textContent =
+          "Cat care countdown: " + secondsLeft + " seconds left.";
+
+        const countdownTimer = setInterval(function () {
+          secondsLeft--;
+          countdownBox.textContent =
+            "Cat care countdown: " + secondsLeft + " seconds left.";
+
+          if (secondsLeft <= 0) {
+            clearInterval(countdownTimer);
+            countdownBox.textContent =
+              "Countdown complete! Time to give your cat some attention.";
+          }
+        }, 1000);
+      }
+
+      // Tutorial 9 required element: delay one command
+      function showDelayedMessage() {
+        setTimeout(function () {
+          document.getElementById("delayBox").textContent =
+            "Reminder: brush long-haired cats often to prevent tangles.";
+        }, 2000);
+      }
+
+      function resetSurveyText() {
+        document.getElementById("playScore").textContent = "5";
+        document.getElementById("mathResult").textContent =
+          "Move the slider or change the number of cats to see a result.";
+      }
+
+      function submitSurvey() {
+        showCatAlert();
+        return false;
+      }
+    </script>
+  </body>
+</html>

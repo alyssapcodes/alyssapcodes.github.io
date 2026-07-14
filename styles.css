@@ -1,0 +1,201 @@
+/* Tutorial 2 required element: format background and text */
+body {
+  background-color: #f5f5dc;
+  color: #333333;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+header,
+footer {
+  background-color: #f4a460;
+  color: #333333;
+  text-align: center;
+}
+
+h1,
+h2,
+h3,
+legend {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.tagline {
+  font-style: italic;
+}
+
+.highlight,
+.time-box,
+.form-results {
+  background-color: #90ee90;
+  border-left: 6px solid #f4a460;
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+/* Tutorial 2 required element: pseudo classes for hypertext links */
+a:link {
+  color: #333333;
+}
+
+a:visited {
+  color: #4b6043;
+}
+
+a:hover,
+a:focus {
+  background-color: #90ee90;
+  color: #333333;
+}
+
+a:active {
+  color: #ffffff;
+}
+
+/* Tutorial 2 required element: contextual selector */
+header nav ul li a {
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 0.6rem 1rem;
+}
+
+/* Tutorial 2 required element: attribute selector */
+a[href$=".html"] {
+  border: 1px solid rgba(51, 51, 51, 0.25);
+}
+
+/* Tutorial 2 required element: format lists */
+ul {
+  list-style-type: square;
+}
+
+/* Tutorial 2 required element: pseudo element */
+.care-list-box li::marker {
+  color: #f4a460;
+}
+
+/* Tutorial 2 required element: pseudo class */
+.info-grid article:first-child {
+  background-color: #fff8dc;
+}
+
+article,
+.page-intro,
+.float-section,
+.care-list-box,
+.survey-form,
+.scroll-box {
+  background-color: #ffffff;
+  border: 2px solid #f4a460;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.breed-card,
+.info-grid article {
+  padding: 1rem;
+}
+
+.featured-card {
+  background-color: #f0fff0;
+}
+
+img {
+  border-radius: 12px;
+  border: 3px solid #90ee90;
+}
+
+/* Tutorial 7 required element: format a form with multiple field sets */
+fieldset {
+  border: 2px solid #f4a460;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+}
+
+legend {
+  background-color: #f4a460;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-weight: bold;
+}
+
+label,
+.form-question {
+  display: block;
+  font-weight: bold;
+  margin-top: 0.8rem;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  border: 2px solid #cccccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  padding: 0.6rem;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.inline-choice {
+  display: inline-block;
+  font-weight: normal;
+  margin-right: 1rem;
+}
+
+.inline-choice input {
+  width: auto;
+}
+
+.small-note {
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
+}
+
+/* Tutorial 7 required element: focus pseudo class formats selected boxes */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #90ee90;
+  border-color: #333333;
+}
+
+/* Tutorial 7 required element: valid and invalid selected boxes */
+input:required:valid,
+select:required:valid,
+textarea:required:valid {
+  border-color: #228b22;
+}
+
+input:required:invalid,
+select:required:invalid,
+textarea:required:invalid {
+  border-color: #b22222;
+}
+
+button {
+  background-color: #f4a460;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 0.4rem;
+  padding: 0.7rem 1rem;
+}
+
+button:hover,
+button:focus {
+  background-color: #90ee90;
+}
